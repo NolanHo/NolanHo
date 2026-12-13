@@ -1,41 +1,57 @@
-# NolanHo
+# Nolan Ho (NolanHo)
 
-**LLM infrastructure engineer — Rust + CUDA inference engines, file/storage layers for training data, tooling for agents that operate real machines.**
+**RL & Post-Training Researcher — working at the intersection of long-context RL, continual learning, and large-scale multi-LoRA systems.**
 
-Research Scientist @ [MindLab-Research](https://github.com/MindLab-Research) · previously SRE @ [DeepSeek](https://github.com/deepseek-ai), storage @ [ByteDance / Volcengine](https://github.com/bytedance) · crypto grad out of [HUST](https://hust.edu.cn)
+Research Scientist @ [Mind Lab](https://macaron.im/mindlab) ([MindLab-Research](https://github.com/MindLab-Research)) · ex-SRE @ [DeepSeek](https://github.com/deepseek-ai), storage @ [ByteDance / Volcengine](https://github.com/bytedance) · Co-founder @ [NoEdgeAI / Doc2X](https://github.com/NoEdgeAI) (MiraclePlus '23 Fall) · Cryptography @ [HUST](https://www.hust.edu.cn)
 
 > Treading stars to exhaust the Truth.
 
-**Start here**
+**Links** — [axi.moe](https://axi.moe) · [X (@KuJyo_SERIAS)](https://x.com/KuJyo_SERIAS) · [Google Scholar](https://scholar.google.com/citations?user=LsbBsqcAAAAJ) · [Email](mailto:kujyo.eia.serias@gmail.com) · WeChat `Nolan-Ho`
 
-- **[pegainfer](https://github.com/pegainfer-project/pegainfer)** · 730★ — an LLM inference engine in Rust + CUDA, no PyTorch on the box. I contributed its Qwen3 LoRA serving path.
-- **[DSH-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)** · 4783★ — an open sidebar where file editing, terminal, Git and sub-agent views are first-class pages, not bolted-on plugins.
-- **[curvine](https://github.com/CurvineIO/curvine)** · 1034★ — a CNCF Sandbox project I contribute to: a high-speed cache with file semantics in front of cloud object storage.
+---
 
-**Reach me** — [axi.moe](https://axi.moe) (blog) · WeChat `Nolan-Ho` · [github.com/NolanHo](https://github.com/NolanHo)
+## 📄 Selected Research
 
-## 🔧 Selected Work
+Working on **RL post-training and continual learning at scale** at Mind Lab — building the training, serving, and harness infrastructure behind 2M+ token long-context RL, self-improving agents, and million-policy LoRA systems.
 
-**[pegainfer](https://github.com/pegainfer-project/pegainfer)** · 730★ · Rust + CUDA
+### RL & Continual Learning
 
-For teams that have to put a model behind an API without dragging a Python runtime into production. I contributed its Qwen3 LoRA serving path: request-level adapters, tensor-parallel adapter loading, mixed LoRA batches, and the router extension that keeps the vLLM-compatible front end in step.
+- **[Macaron-V1: Towards Open Continual Learning with Self-Improvement and Mixture-of-LoRA](https://arxiv.org/abs/2608.09819)** (2026) — Open agent-model family exploring continual post-deployment learning with self-improvement and Mixture-of-LoRA co-design.
+- **[LongStraw: Long-Context RL Beyond 2M Tokens under a Fixed GPU Budget](https://arxiv.org/abs/2607.14952)** (2026) — Objective- and architecture-aware systems enabling ultra-long-context RL training under fixed GPU memory budgets.
 
-**[DSH-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)** · 4783★
+### Multi-Policy Post-Training & PEFT Scaling
 
-For people who spend the day inside an agent sidebar: extensions register their own pages and stand on the same footing as the built-in file rendering/editing, terminal, side chat, Git and sub-agent views — so the sidebar is a platform, not a fixed set of tabs.
-<!-- PLACEHOLDER: 一句话点出它解决的痛点场景（例如"多个 agent 并行时来回切窗口"），会比现在的功能列表更抓人 -->
+- **[Multi-LoRA Training: Synchronization Is All Devices Don't Need](https://arxiv.org/abs/2612.15016)** (2026) — *MintZero*: asynchronous multi-LoRA training that removes inter-GPU collective barriers via one-sided frozen-base reads, host-offloaded adapter updates, and dynamic work-stealing.
+- **[MinT: Managed Infrastructure for Training and Serving Millions of LLMs](https://arxiv.org/abs/2605.13779)** (2026) — Managed infrastructure for post-training and online serving across millions of concurrent LoRA policies over shared base models.
+- **[On the Scaling of PEFT: Towards Million Personal Models of Trillion Parameters](https://arxiv.org/abs/2606.02437)** (2026) — Treating lightweight trainable adapters as persistent personal state atop trillion-parameter foundation models.
+- **[Scaling Parameter-Efficient Fine-Tuning for Brain Encoding](https://arxiv.org/abs/2610.26802)** (2026) — Scaling PEFT adapters over pretrained multimodal backbones for neural response prediction.
 
-**[curvine](https://github.com/CurvineIO/curvine)** · 1034★
+Full list → [Google Scholar](https://scholar.google.com/citations?user=LsbBsqcAAAAJ)
 
-For ML teams whose datasets outgrow local disks: cloud object storage gets a file-semantic layer plus a high-speed cache, so training jobs read it like a real filesystem. CNCF Sandbox project — I am a contributor here, not the originator.
-<!-- PLACEHOLDER: 你在 curvine 里的具体角色与贡献范围（facts 里只有 1 条 PR，不足以写成维护者） -->
+---
 
-**Upstream & org contributions** — authored PRs: `pegainfer-project` 6 · `omdsh-dev` 10 · `CurvineIO` 1 · `vllm-project` 1 · `tile-ai` 1 · `ray-project` 0. Pinned upstream repos: [vllm](https://github.com/vllm-project/vllm), [ray](https://github.com/ray-project/ray), [tilelang](https://github.com/tile-ai/tilelang).
+## 🔧 Selected Engineering & Open Source
+
+**[dsh-kagari](https://github.com/NolanHo/dsh-kagari)** · TypeScript + Rust
+
+Multi-agent harness, cross-runtime subagent bridge, and extension suite for DeepSeek Harness (DSH). Built for practical model-harness workflows: concurrent role-based subagent orchestration, cross-runtime delegation (Codex, OMP, etc.), a Rust out-of-process execution supervisor, and layered session/memory plugins.
+
+**[pegainfer](https://github.com/pegainfer-project/pegainfer)** · Rust + CUDA
+
+Pure Rust + CUDA LLM inference engine with zero Python runtime in production. Contributed the Qwen3 LoRA serving path: request-level adapters, tensor-parallel adapter loading, mixed LoRA batching, and vLLM-compatible router extensions.
+
+**[DSH-better-sidebar](https://github.com/omdsh-dev/DSH-better-sidebar)** · TypeScript
+
+Extensible agent workspace sidebar where third-party extensions register first-class pages alongside file editing, terminal, Git, and sub-agent views. Active contributor across core sidebar features and companion plugins.
+
+**Upstream contributions** — [vLLM](https://github.com/vllm-project/vllm) · [Curvine](https://github.com/CurvineIO/curvine) (CNCF Sandbox) · [TileLang](https://github.com/tile-ai/tilelang)
+
+---
 
 ## 🔥 Spirit
 
 <p align="center">
-  <img src="megumin.webp" alt="Megumin — one spell, one path" width="220" />
+  <img src="megumin.webp" alt="Megumin — one spell, one path" width="200" />
 </p>
 
 Megumin poured her whole life into a single spell, explosion, and refused to diversify. Same instinct here: pick one system, take it apart to the last layer, make it run reliably.
@@ -65,13 +81,7 @@ Megumin poured her whole life into a single spell, explosion, and refused to div
 
 </details>
 
-## 🧰 Also building
-
-- **[rayrust](https://github.com/NolanHo/rayrust)** — a Ray SDK for Rust.
-- **[termdeck](https://github.com/NolanHo/termdeck)** — persistent PTY sessions for automation agents, with CLI control and observe-only web replay.
-- **[obsharness](https://github.com/NolanHo/obsharness)** — an observability harness that lets an agent search, narrow and inspect a production incident.
-- **[DSH-shellout](https://github.com/NolanHo/DSH-shellout)** — runs agent commands in a supervised out-of-process runner, so a hung command can never block the host event loop.
-- **[pi-secret-mask](https://github.com/NolanHo/pi-secret-mask)** — keeps secrets out of the model context while still allowing `${secret:...}` references at tool boundaries.
+---
 
 ## 📈 GitHub Activity
 
@@ -94,7 +104,3 @@ Megumin poured her whole life into a single spell, explosion, and refused to div
 </p>
 
 </details>
-
----
-
-<sub>113 public repos — production infrastructure alongside experiments. The three pinned projects above are where I would start.</sub>
